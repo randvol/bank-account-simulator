@@ -1,1 +1,416 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bank Account Simulator - Politica de privacidad</title>
+  <meta
+    name="description"
+    content="Politica de privacidad de Bank Account Simulator para Google Play y GitHub Pages."
+  >
+  <style>
+    :root {
+      --bg: #f4efe7;
+      --bg-accent: radial-gradient(circle at top left, rgba(19, 96, 86, 0.14), transparent 34%),
+        radial-gradient(circle at bottom right, rgba(190, 117, 69, 0.18), transparent 32%),
+        linear-gradient(180deg, #fcfaf7 0%, #f1ebe3 100%);
+      --surface: rgba(255, 252, 247, 0.88);
+      --surface-strong: #fffaf2;
+      --text: #1d2a2a;
+      --muted: #5a6a69;
+      --line: rgba(29, 42, 42, 0.12);
+      --brand: #136056;
+      --brand-soft: #dcedea;
+      --accent: #a4572a;
+      --shadow: 0 18px 50px rgba(22, 34, 33, 0.12);
+      --radius: 22px;
+      --radius-sm: 14px;
+      --max: 1040px;
+    }
 
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--text);
+      background: var(--bg);
+      background-image: var(--bg-accent);
+      line-height: 1.65;
+    }
+
+    a {
+      color: var(--brand);
+    }
+
+    a:hover,
+    a:focus-visible {
+      color: var(--accent);
+    }
+
+    a:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid rgba(19, 96, 86, 0.3);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .page {
+      width: min(calc(100% - 32px), var(--max));
+      margin: 0 auto;
+      padding: 28px 0 64px;
+    }
+
+    .hero {
+      display: grid;
+      gap: 18px;
+      padding: 32px;
+      border: 1px solid var(--line);
+      border-radius: calc(var(--radius) + 8px);
+      background: linear-gradient(145deg, rgba(255, 250, 242, 0.98), rgba(245, 252, 250, 0.88));
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      width: fit-content;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      color: var(--brand);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3 {
+      line-height: 1.15;
+      margin: 0;
+      font-weight: 700;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 4vw, 4.4rem);
+      max-width: 12ch;
+    }
+
+    h2 {
+      font-size: clamp(1.45rem, 2.2vw, 2rem);
+      margin-bottom: 14px;
+    }
+
+    p,
+    li {
+      font-size: 1.02rem;
+    }
+
+    .hero p {
+      max-width: 70ch;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .toc,
+    .card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      backdrop-filter: blur(8px);
+      box-shadow: var(--shadow);
+    }
+
+    .toc {
+      position: sticky;
+      top: 20px;
+      padding: 22px;
+    }
+
+    .toc h2 {
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+    }
+
+    .toc ol {
+      margin: 0;
+      padding-left: 20px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .toc a {
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.15em;
+    }
+
+    .content {
+      display: grid;
+      gap: 18px;
+    }
+
+    .card {
+      padding: 28px;
+    }
+
+    .lead-list,
+    .bullet-list {
+      margin: 0;
+      padding-left: 22px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .highlight {
+      border-left: 4px solid var(--accent);
+      padding: 14px 16px;
+      background: rgba(164, 87, 42, 0.08);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin-top: 16px;
+    }
+
+    details {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.55);
+      padding: 14px 16px;
+    }
+
+    details + details {
+      margin-top: 12px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .footer {
+      padding: 22px 6px 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .footer p {
+      margin: 0;
+    }
+
+    @media (max-width: 860px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .toc {
+        position: static;
+      }
+
+      .hero,
+      .card,
+      .toc {
+        padding: 22px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .page {
+        width: min(calc(100% - 20px), var(--max));
+        padding-top: 14px;
+      }
+
+      h1 {
+        max-width: none;
+      }
+
+      p,
+      li {
+        font-size: 0.98rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <span class="eyebrow">Google Play privacy policy</span>
+      <h1>Politica de privacidad de Bank Account Simulator</h1>
+      <p>
+        Esta pagina describe que datos puede tratar la aplicacion, con que finalidad se usan,
+        donde se almacenan y que opciones tiene la persona usuaria.
+      </p>
+      <div class="hero-meta" aria-label="Metadatos de la politica">
+        <span>Ultima actualizacion: 2026-04-08</span>
+        <span>Aplicacion: Bank Account Simulator</span>
+        <span>Plataforma principal: Android</span>
+      </div>
+    </header>
+
+    <div class="layout">
+      <nav class="toc" aria-labelledby="toc-title">
+        <h2 id="toc-title">Contenido</h2>
+        <ol>
+          <li><a href="#responsable">Responsable</a></li>
+          <li><a href="#datos">Datos que se tratan</a></li>
+          <li><a href="#uso">Como se usan los datos</a></li>
+          <li><a href="#terceros">Servicios de terceros</a></li>
+          <li><a href="#retencion">Conservacion y borrado</a></li>
+          <li><a href="#seguridad">Seguridad</a></li>
+          <li><a href="#menores">Menores de edad</a></li>
+          <li><a href="#cambios">Cambios en esta politica</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ol>
+      </nav>
+
+      <section class="content" aria-label="Contenido de la politica de privacidad">
+        <article class="card" id="responsable">
+          <h2>1. Responsable</h2>
+          <p>
+            La persona responsable de esta aplicacion es su desarrollador o desarrolladora,
+            identificado en la ficha publica de Google Play y en el repositorio donde se publica esta pagina.
+          </p>
+          <div class="highlight">
+            Esta aplicacion es un simulador. Los movimientos, saldos, cuentas, tarjetas y productos financieros
+            que la persona usuaria crea dentro de la app son datos simulados o de prueba, no informacion bancaria real
+            suministrada por una entidad financiera.
+          </div>
+        </article>
+
+        <article class="card" id="datos">
+          <h2>2. Datos que se tratan</h2>
+          <ul class="lead-list">
+            <li>Datos de cuenta y acceso: correo electronico, identificador de usuario y nombre visible asociado a Firebase Authentication.</li>
+            <li>Datos de perfil introducidos por la persona usuaria: nombre, apellidos, idioma, formato de fecha y hora, moneda principal, apariencia y foto de perfil opcional.</li>
+            <li>Datos simulados creados dentro de la app: cuentas, tarjetas, movimientos, categorias, plantillas, inversiones y otros registros usados para la simulacion.</li>
+            <li>Datos del dispositivo necesarios para funciones concretas: identificador de dispositivo, plataforma, modelo y ultima fecha de acceso para controlar limites de dispositivos en cuentas Pro.</li>
+            <li>Datos de suscripcion si se compra la version Pro: identificador del producto, token de compra, identificador del pedido y estado de la suscripcion procedentes de Google Play.</li>
+            <li>Datos guardados localmente para personalizar la experiencia: preferencias, cache funcional y contenido generado por la persona usuaria dentro de la app.</li>
+          </ul>
+
+          <details>
+            <summary>Uso de biometria</summary>
+            <p>
+              Si la persona usuaria activa el acceso biometrico, la verificacion de huella, rostro o metodo equivalente
+              la realiza el sistema operativo del dispositivo. La aplicacion no recibe ni almacena plantillas biometricas crudas.
+              En esa modalidad, las credenciales de acceso pueden almacenarse en el almacen seguro del dispositivo para facilitar el inicio de sesion.
+            </p>
+          </details>
+
+          <details>
+            <summary>Datos que no se solicitan de forma ordinaria</summary>
+            <p>
+              La aplicacion no esta diseñada para solicitar de forma ordinaria ubicacion precisa, contactos, microfono o camara.
+              La foto de perfil es opcional y se toma de un archivo elegido por la propia persona usuaria desde su dispositivo.
+            </p>
+          </details>
+        </article>
+
+        <article class="card" id="uso">
+          <h2>3. Como se usan los datos</h2>
+          <ul class="bullet-list">
+            <li>Crear y mantener la cuenta de usuario, permitir el inicio de sesion y gestionar recuperacion de contrasena.</li>
+            <li>Guardar el perfil, las preferencias y el contenido generado dentro del simulador.</li>
+            <li>Habilitar funciones de seguridad, como el inicio de sesion biometrico opcional y el control de dispositivos autorizados.</li>
+            <li>Gestionar la suscripcion Pro, restaurar compras y reflejar el estado de la cuenta premium.</li>
+            <li>Mejorar la continuidad de uso entre sesiones mediante almacenamiento local y sincronizacion minima con el backend usado por la app.</li>
+          </ul>
+        </article>
+
+        <article class="card" id="terceros">
+          <h2>4. Servicios de terceros</h2>
+          <p>La aplicacion utiliza servicios de terceros cuando son necesarios para su funcionamiento:</p>
+          <ul class="bullet-list">
+            <li>Firebase Authentication para registro, inicio de sesion y restablecimiento de contrasena.</li>
+            <li>Cloud Firestore para guardar perfiles de usuario, estado Pro y registros de dispositivos asociados a la cuenta.</li>
+            <li>Google Play Billing para compras, suscripciones y restauracion de adquisiciones.</li>
+            <li>Almacenamiento seguro del dispositivo para credenciales cuando se activa el acceso biometrico.</li>
+          </ul>
+          <p>
+            Cada proveedor puede tratar determinados datos tecnicos conforme a sus propias condiciones y politicas de privacidad.
+            Antes de publicar la app, conviene revisar que la seccion de seguridad de datos de Google Play refleje exactamente este uso.
+          </p>
+        </article>
+
+        <article class="card" id="retencion">
+          <h2>5. Conservacion y borrado</h2>
+          <ul class="bullet-list">
+            <li>Los datos locales permanecen en el dispositivo hasta que la persona usuaria los elimina desde la app, limpia los datos de la aplicacion o la desinstala.</li>
+            <li>Los datos de cuenta y perfil almacenados en Firebase pueden mantenerse mientras la cuenta siga activa o mientras sean necesarios para prestar la funcionalidad descrita.</li>
+            <li>Los datos relativos a suscripciones pueden mantenerse durante el tiempo necesario para verificar el estado Pro, gestionar restauraciones o atender incidencias.</li>
+          </ul>
+          <p>
+            Si desea solicitar la eliminacion de datos asociados a la cuenta, use el correo de contacto publicado en la ficha de Google Play o en el repositorio oficial de la aplicacion.
+          </p>
+        </article>
+
+        <article class="card" id="seguridad">
+          <h2>6. Seguridad</h2>
+          <p>
+            Se aplican medidas tecnicas razonables para proteger la informacion, incluyendo autenticacion de usuario,
+            almacenamiento local controlado por el sistema, uso del almacen seguro del dispositivo para credenciales biometricas opcionales
+            y acceso restringido a los servicios backend empleados por la aplicacion.
+          </p>
+          <p>
+            Ningun sistema es completamente infalible, por lo que no puede garantizarse seguridad absoluta.
+            La persona usuaria debe proteger su dispositivo y sus credenciales de acceso.
+          </p>
+        </article>
+
+        <article class="card" id="menores">
+          <h2>7. Menores de edad</h2>
+          <p>
+            Esta aplicacion no esta pensada especificamente para menores de 13 anos y no pretende recopilar conscientemente datos personales de menores de esa edad.
+            Si una madre, padre o tutor considera que un menor ha proporcionado datos personales, debe solicitar su revision o eliminacion usando el canal de contacto publicado para la app.
+          </p>
+        </article>
+
+        <article class="card" id="cambios">
+          <h2>8. Cambios en esta politica</h2>
+          <p>
+            Esta politica puede actualizarse cuando cambien las funcionalidades de la aplicacion, los proveedores integrados o las obligaciones legales aplicables.
+            La version vigente sera la publicada en esta misma URL.
+          </p>
+        </article>
+
+        <article class="card" id="contacto">
+          <h2>9. Contacto</h2>
+          <p>
+            Para consultas sobre privacidad, acceso, rectificacion o eliminacion de datos, utilice el correo de soporte o el metodo de contacto publicado en la ficha de Google Play de Bank Account Simulator.
+          </p>
+          <p>
+            Si va a usar esta pagina como politica oficial en Google Play, revise los textos finales para adaptarlos a su identidad legal,
+            correo de contacto y pais de residencia fiscal o mercantil.
+          </p>
+        </article>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <p>
+        Politica de privacidad preparada para publicacion en GitHub Pages como pagina estatica de la aplicacion Bank Account Simulator.
+      </p>
+    </footer>
+  </main>
+</body>
+</html>
